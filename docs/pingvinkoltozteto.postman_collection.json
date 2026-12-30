@@ -1,0 +1,2175 @@
+{
+  "info": {
+    "name": "Pingvinköltöztető · API draft",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:8000/api"
+    },
+    {
+      "key": "token",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Hitelesítés · működik",
+      "item": [
+        {
+          "name": "POST /auth/register",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/auth/register",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "Nyilvános · A név és az e-mail legfeljebb 255 karakter. Az e-mail egyedi. Legalább 8 karakteres jelszó és azonos megerősítés kell. A role és a company_id még null értékkel sem küldhető. Hibás adat → 422. Percenként 5 kérés.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Demo Anna\",\n  \"email\": \"anna@example.test\",\n  \"password\": \"demo-pass-123\",\n  \"password_confirmation\": \"demo-pass-123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "201",
+              "originalRequest": {
+                "method": "POST",
+                "url": "{{baseUrl}}/auth/register",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "description": "Nyilvános · A név és az e-mail legfeljebb 255 karakter. Az e-mail egyedi. Legalább 8 karakteres jelszó és azonos megerősítés kell. A role és a company_id még null értékkel sem küldhető. Hibás adat → 422. Percenként 5 kérés.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"Demo Anna\",\n  \"email\": \"anna@example.test\",\n  \"password\": \"demo-pass-123\",\n  \"password_confirmation\": \"demo-pass-123\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "code": 201,
+              "status": "Created",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"data\": {\n    \"id\": 7,\n    \"name\": \"Demo Anna\",\n    \"email\": \"anna@example.test\",\n    \"created_at\": \"2026-12-28T10:00:00+00:00\"\n  },\n  \"token\": \"1|EXAMPLE_ONLY\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "POST /auth/login",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/auth/login",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "Nyilvános · Kötelező az érvényes formátumú e-mail és a jelszó. Hibás formátum → 422, hibás azonosítás → 401. Percenként 10 kérés. Minden sikeres belépés külön tokent hoz létre.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"anna@example.test\",\n  \"password\": \"demo-pass-123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "200",
+              "originalRequest": {
+                "method": "POST",
+                "url": "{{baseUrl}}/auth/login",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "description": "Nyilvános · Kötelező az érvényes formátumú e-mail és a jelszó. Hibás formátum → 422, hibás azonosítás → 401. Percenként 10 kérés. Minden sikeres belépés külön tokent hoz létre.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"email\": \"anna@example.test\",\n  \"password\": \"demo-pass-123\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "code": 200,
+              "status": "OK",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"data\": {\n    \"id\": 7,\n    \"name\": \"Demo Anna\",\n    \"email\": \"anna@example.test\",\n    \"created_at\": \"2026-12-28T10:00:00+00:00\"\n  },\n  \"token\": \"1|EXAMPLE_ONLY\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "GET /auth/me",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/auth/me",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "description": "Saját fiók · A tokenhez tartozó felhasználó publikus mezői. A jelszó és a token nincs a profilban."
+          },
+          "response": [
+            {
+              "name": "200",
+              "originalRequest": {
+                "method": "GET",
+                "url": "{{baseUrl}}/auth/me",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}"
+                  }
+                ],
+                "description": "Saját fiók · A tokenhez tartozó felhasználó publikus mezői. A jelszó és a token nincs a profilban."
+              },
+              "code": 200,
+              "status": "OK",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"data\": {\n    \"id\": 7,\n    \"name\": \"Demo Anna\",\n    \"email\": \"anna@example.test\",\n    \"created_at\": \"2026-12-28T10:00:00+00:00\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "POST /auth/logout",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/auth/logout",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "description": "Saját fiók · Csak az aktuális tokent vonja vissza. A többi eszköz bejelentkezve marad."
+          },
+          "response": [
+            {
+              "name": "204",
+              "originalRequest": {
+                "method": "POST",
+                "url": "{{baseUrl}}/auth/logout",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}"
+                  }
+                ],
+                "description": "Saját fiók · Csak az aktuális tokent vonja vissza. A többi eszköz bejelentkezve marad."
+              },
+              "code": 204,
+              "status": "No Content",
+              "header": [],
+              "body": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "2. WPF és saját gépek · terv",
+      "item": [
+        {
+          "name": "POST /scans",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/scans",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "Saját fiók · Új szkennelés mentése. Az első és az ismételt feltöltés is 201. Ha nincs megfelelő disztró, a recommended_distro_id null.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"scanner_version\": \"0.1.0\",\n  \"device\": {\n    \"machine_guid\": \"c623239c-56ac-4524-9264-962000a1a342\",\n    \"hostname\": \"DEMO-PC\",\n    \"os_name\": \"Windows 10 Pro\",\n    \"os_build\": \"19045\",\n    \"cpu_model\": \"Intel Core i5-6500\",\n    \"cpu_cores\": 4,\n    \"ram_mb\": 8192,\n    \"storage_total_gb\": 512,\n    \"storage_free_gb\": 178,\n    \"gpu_model\": \"Intel HD Graphics 530\",\n    \"tpm_version\": null,\n    \"secure_boot_capable\": true,\n    \"win11_compatible\": false\n  },\n  \"software\": [\n    {\n      \"detected_name\": \"VLC media player\",\n      \"detected_version\": \"3.0.21\"\n    },\n    {\n      \"detected_name\": \"Microsoft 365 Apps\",\n      \"detected_version\": \"16.0\"\n    },\n    {\n      \"detected_name\": \"Demo Editor\",\n      \"detected_version\": null\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "201",
+              "originalRequest": {
+                "method": "POST",
+                "url": "{{baseUrl}}/scans",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "description": "Saját fiók · Új szkennelés mentése. Az első és az ismételt feltöltés is 201. Ha nincs megfelelő disztró, a recommended_distro_id null.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"scanner_version\": \"0.1.0\",\n  \"device\": {\n    \"machine_guid\": \"c623239c-56ac-4524-9264-962000a1a342\",\n    \"hostname\": \"DEMO-PC\",\n    \"os_name\": \"Windows 10 Pro\",\n    \"os_build\": \"19045\",\n    \"cpu_model\": \"Intel Core i5-6500\",\n    \"cpu_cores\": 4,\n    \"ram_mb\": 8192,\n    \"storage_total_gb\": 512,\n    \"storage_free_gb\": 178,\n    \"gpu_model\": \"Intel HD Graphics 530\",\n    \"tpm_version\": null,\n    \"secure_boot_capable\": true,\n    \"win11_compatible\": false\n  },\n  \"software\": [\n    {\n      \"detected_name\": \"VLC media player\",\n      \"detected_version\": \"3.0.21\"\n    },\n    {\n      \"detected_name\": \"Microsoft 365 Apps\",\n      \"detected_version\": \"16.0\"\n    },\n    {\n      \"detected_name\": \"Demo Editor\",\n      \"detected_version\": null\n    }\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "code": 201,
+              "status": "Created",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"data\": {\n    \"id\": 42,\n    \"device_id\": 12,\n    \"scanner_version\": \"0.1.0\",\n    \"readiness_score\": 73,\n    \"recommended_distro_id\": 1,\n    \"created_at\": \"2026-12-28T10:00:00+00:00\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "GET /devices",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/devices",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "description": "Saját fiók · A saját gépek rövid listája. A latest_scan szkennelés nélkül null. A web a ram_mb alapján előtöltheti a kérdőívet."
+          },
+          "response": [
+            {
+              "name": "200",
+              "originalRequest": {
+                "method": "GET",
+                "url": "{{baseUrl}}/devices",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}"
+                  }
+                ],
+                "description": "Saját fiók · A saját gépek rövid listája. A latest_scan szkennelés nélkül null. A web a ram_mb alapján előtöltheti a kérdőívet."
+              },
+              "code": 200,
+              "status": "OK",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"data\": [\n    {\n      \"id\": 12,\n      \"hostname\": \"DEMO-PC\",\n      \"ram_mb\": 8192,\n      \"win11_compatible\": false,\n      \"latest_scan\": {\n        \"id\": 42,\n        \"device_id\": 12,\n        \"scanner_version\": \"0.1.0\",\n        \"readiness_score\": 73,\n        \"recommended_distro_id\": 1,\n        \"created_at\": \"2026-12-28T10:00:00+00:00\"\n      }\n    }\n  ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "GET /devices/12",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/devices/12",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "description": "Saját fiók · A 12 helyén device_id áll. A gép aktuális hardveradatai. A korábbi hardverállapotot a séma nem tárolja."
+          },
+          "response": [
+            {
+              "name": "200",
+              "originalRequest": {
+                "method": "GET",
+                "url": "{{baseUrl}}/devices/12",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}"
+                  }
+                ],
+                "description": "Saját fiók · A 12 helyén device_id áll. A gép aktuális hardveradatai. A korábbi hardverállapotot a séma nem tárolja."
+              },
+              "code": 200,
+              "status": "OK",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"data\": {\n    \"id\": 12,\n    \"machine_guid\": \"c623239c-56ac-4524-9264-962000a1a342\",\n    \"hostname\": \"DEMO-PC\",\n    \"os_name\": \"Windows 10 Pro\",\n    \"os_build\": \"19045\",\n    \"cpu_model\": \"Intel Core i5-6500\",\n    \"cpu_cores\": 4,\n    \"ram_mb\": 8192,\n    \"storage_total_gb\": 512,\n    \"storage_free_gb\": 178,\n    \"gpu_model\": \"Intel HD Graphics 530\",\n    \"tpm_version\": null,\n    \"secure_boot_capable\": true,\n    \"win11_compatible\": false\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "GET /devices/12/scans",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/devices/12/scans",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "description": "Saját fiók · A gép előzményei created_at, majd id szerint csökkenően. A legelső elem a legújabb."
+          },
+          "response": [
+            {
+              "name": "200",
+              "originalRequest": {
+                "method": "GET",
+                "url": "{{baseUrl}}/devices/12/scans",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}"
+                  }
+                ],
+                "description": "Saját fiók · A gép előzményei created_at, majd id szerint csökkenően. A legelső elem a legújabb."
+              },
+              "code": 200,
+              "status": "OK",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"data\": [\n    {\n      \"id\": 42,\n      \"device_id\": 12,\n      \"scanner_version\": \"0.1.0\",\n      \"readiness_score\": 73,\n      \"recommended_distro_id\": 1,\n      \"created_at\": \"2026-12-28T10:00:00+00:00\"\n    }\n  ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "GET /scans/42/report",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/scans/42/report",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "description": "Saját fiók · A 42 helyén scan_id áll. A tárolt pontszám a programonkénti legjobb értékelések átlagának húszszorosa, egészre kerekítve. Itt (5 + 4 + 2) / 3 × 20 ≈ 73. Az ismeretlen 2 pont, az ismert none 0. Párosítás nélküli ismert programra átmenetileg 2 pontot javaslunk. A solutions minden lehetőséget felsorol értékelés szerint csökkenően. A wine és none esetében linux_app = null. A readiness_score pillanatkép, a current_rating és a megoldások az aktuális katalógusból jönnek, így később eltérhetnek. Törölt disztrónál recommended_distro = null."
+          },
+          "response": [
+            {
+              "name": "200",
+              "originalRequest": {
+                "method": "GET",
+                "url": "{{baseUrl}}/scans/42/report",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}"
+                  }
+                ],
+                "description": "Saját fiók · A 42 helyén scan_id áll. A tárolt pontszám a programonkénti legjobb értékelések átlagának húszszorosa, egészre kerekítve. Itt (5 + 4 + 2) / 3 × 20 ≈ 73. Az ismeretlen 2 pont, az ismert none 0. Párosítás nélküli ismert programra átmenetileg 2 pontot javaslunk. A solutions minden lehetőséget felsorol értékelés szerint csökkenően. A wine és none esetében linux_app = null. A readiness_score pillanatkép, a current_rating és a megoldások az aktuális katalógusból jönnek, így később eltérhetnek. Törölt disztrónál recommended_distro = null."
+              },
+              "code": 200,
+              "status": "OK",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"data\": {\n    \"scan\": {\n      \"id\": 42,\n      \"device_id\": 12,\n      \"scanner_version\": \"0.1.0\",\n      \"readiness_score\": 73,\n      \"recommended_distro_id\": 1,\n      \"created_at\": \"2026-12-28T10:00:00+00:00\"\n    },\n    \"recommended_distro\": {\n      \"id\": 1,\n      \"name\": \"Linux Mint\",\n      \"slug\": \"linux-mint\"\n    },\n    \"software\": [\n      {\n        \"detected_name\": \"VLC media player\",\n        \"detected_version\": \"3.0.21\",\n        \"software_id\": 8,\n        \"current_rating\": 5,\n        \"solutions\": [\n          {\n            \"solution_type\": \"native\",\n            \"compatibility_rating\": 5,\n            \"notes\": null,\n            \"linux_app\": {\n              \"id\": 2,\n              \"name\": \"VLC\",\n              \"description\": \"Médialejátszó\",\n              \"license\": \"open_source\",\n              \"website_url\": \"https://www.videolan.org/\",\n              \"flatpak_id\": \"org.videolan.VLC\",\n              \"is_web_app\": false\n            }\n          }\n        ]\n      },\n      {\n        \"detected_name\": \"Microsoft 365 Apps\",\n        \"detected_version\": \"16.0\",\n        \"software_id\": 4,\n        \"current_rating\": 4,\n        \"solutions\": [\n          {\n            \"solution_type\": \"alternative\",\n            \"compatibility_rating\": 4,\n            \"notes\": \"A makrókat külön ellenőrizni kell.\",\n            \"linux_app\": {\n              \"id\": 3,\n              \"name\": \"LibreOffice\",\n              \"description\": \"Irodai programcsomag\",\n              \"license\": \"open_source\",\n              \"website_url\": \"https://www.libreoffice.org/\",\n              \"flatpak_id\": \"org.libreoffice.LibreOffice\",\n              \"is_web_app\": false\n            }\n          }\n        ]\n      },\n      {\n        \"detected_name\": \"Demo Editor\",\n        \"detected_version\": null,\n        \"software_id\": null,\n        \"current_rating\": 2,\n        \"solutions\": []\n      }\n    ]\n  }\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "3. Disztróválasztó · terv",
+      "item": [
+        {
+          "name": "GET /distros",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/distros",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "description": "Nyilvános · Az összes disztró teljes adatokkal. A minta egyetlen rekordot mutat."
+          },
+          "response": [
+            {
+              "name": "200",
+              "originalRequest": {
+                "method": "GET",
+                "url": "{{baseUrl}}/distros",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "description": "Nyilvános · Az összes disztró teljes adatokkal. A minta egyetlen rekordot mutat."
+              },
+              "code": 200,
+              "status": "OK",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"data\": [\n    {\n      \"id\": 1,\n      \"name\": \"Linux Mint\",\n      \"slug\": \"linux-mint\",\n      \"based_on\": \"Ubuntu\",\n      \"default_desktop\": \"Cinnamon\",\n      \"release_model\": \"fixed\",\n      \"target_audience\": \"both\",\n      \"difficulty\": 1,\n      \"windows_likeness\": 5,\n      \"gaming_score\": 3,\n      \"min_ram_gb\": 2,\n      \"commercial_support\": false,\n      \"description\": \"Kezdőbarát asztali rendszer.\",\n      \"website_url\": \"https://linuxmint.com/\"\n    }\n  ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "GET /distros/1",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/distros/1",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "description": "Nyilvános · Egy disztró id alapján. Ismeretlen azonosító → 404."
+          },
+          "response": [
+            {
+              "name": "200",
+              "originalRequest": {
+                "method": "GET",
+                "url": "{{baseUrl}}/distros/1",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "description": "Nyilvános · Egy disztró id alapján. Ismeretlen azonosító → 404."
+              },
+              "code": 200,
+              "status": "OK",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"data\": {\n    \"id\": 1,\n    \"name\": \"Linux Mint\",\n    \"slug\": \"linux-mint\",\n    \"based_on\": \"Ubuntu\",\n    \"default_desktop\": \"Cinnamon\",\n    \"release_model\": \"fixed\",\n    \"target_audience\": \"both\",\n    \"difficulty\": 1,\n    \"windows_likeness\": 5,\n    \"gaming_score\": 3,\n    \"min_ram_gb\": 2,\n    \"commercial_support\": false,\n    \"description\": \"Kezdőbarát asztali rendszer.\",\n    \"website_url\": \"https://linuxmint.com/\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "POST /distros/recommendation",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/distros/recommendation",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "Nyilvános · Minden mező kötelező. Az audience home vagy business, ram_mb pozitív egész, windows_likeness 1–5, release_preference stable vagy latest. A többi mező boolean. A RAM, célközönség és igényelt támogatás kötelező szűrő. A játék, hasonlóság és kiadási mód rangsorol. Ha nincs találat, recommended null és ranked_ids üres. A pontos súlyozás még nyitott.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"audience\": \"home\",\n  \"ram_mb\": 8192,\n  \"gaming\": false,\n  \"windows_likeness\": 5,\n  \"release_preference\": \"stable\",\n  \"requires_support\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "200",
+              "originalRequest": {
+                "method": "POST",
+                "url": "{{baseUrl}}/distros/recommendation",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "description": "Nyilvános · Minden mező kötelező. Az audience home vagy business, ram_mb pozitív egész, windows_likeness 1–5, release_preference stable vagy latest. A többi mező boolean. A RAM, célközönség és igényelt támogatás kötelező szűrő. A játék, hasonlóság és kiadási mód rangsorol. Ha nincs találat, recommended null és ranked_ids üres. A pontos súlyozás még nyitott.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"audience\": \"home\",\n  \"ram_mb\": 8192,\n  \"gaming\": false,\n  \"windows_likeness\": 5,\n  \"release_preference\": \"stable\",\n  \"requires_support\": false\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "code": 200,
+              "status": "OK",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"data\": {\n    \"recommended\": {\n      \"id\": 1,\n      \"name\": \"Linux Mint\",\n      \"slug\": \"linux-mint\"\n    },\n    \"ranked_ids\": [\n      1\n    ]\n  }\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "4. Mobilos útmutatók és haladás · terv",
+      "item": [
+        {
+          "name": "GET /guides?distro_id=1&install_type=dual_boot",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/guides?distro_id=1&install_type=dual_boot",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "description": "Saját fiók · Mindkét szűrő elhagyható. Az install_type dual_boot vagy replace_windows. Hibás szűrő → 422. Törölt disztrónál distro_id null."
+          },
+          "response": [
+            {
+              "name": "200",
+              "originalRequest": {
+                "method": "GET",
+                "url": "{{baseUrl}}/guides?distro_id=1&install_type=dual_boot",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}"
+                  }
+                ],
+                "description": "Saját fiók · Mindkét szűrő elhagyható. Az install_type dual_boot vagy replace_windows. Hibás szűrő → 422. Törölt disztrónál distro_id null."
+              },
+              "code": 200,
+              "status": "OK",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"data\": [\n    {\n      \"id\": 5,\n      \"distro_id\": 1,\n      \"title\": \"Linux Mint a Windows mellett\",\n      \"install_type\": \"dual_boot\",\n      \"description\": \"Előkészítés\",\n      \"estimated_minutes\": 20,\n      \"completed_steps\": 1,\n      \"total_steps\": 2\n    }\n  ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "GET /guides/5",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/guides/5",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "description": "Saját fiók · Az 5 a guide_id. A lépések step_number szerint növekvően érkeznek. A completed_at null, ha még nincs pipa. Az image_path relatív útvonal vagy null."
+          },
+          "response": [
+            {
+              "name": "200",
+              "originalRequest": {
+                "method": "GET",
+                "url": "{{baseUrl}}/guides/5",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}"
+                  }
+                ],
+                "description": "Saját fiók · Az 5 a guide_id. A lépések step_number szerint növekvően érkeznek. A completed_at null, ha még nincs pipa. Az image_path relatív útvonal vagy null."
+              },
+              "code": 200,
+              "status": "OK",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"data\": {\n    \"id\": 5,\n    \"distro_id\": 1,\n    \"title\": \"Linux Mint a Windows mellett\",\n    \"install_type\": \"dual_boot\",\n    \"description\": \"Előkészítés\",\n    \"estimated_minutes\": 20,\n    \"completed_steps\": 1,\n    \"total_steps\": 2,\n    \"steps\": [\n      {\n        \"id\": 31,\n        \"step_number\": 1,\n        \"title\": \"Biztonsági mentés\",\n        \"content\": \"Ellenőrizd a mentett fájlokat.\",\n        \"warning\": \"Csak ellenőrzött mentéssel folytasd.\",\n        \"image_path\": null,\n        \"completed_at\": \"2026-12-28T10:00:00+00:00\"\n      },\n      {\n        \"id\": 32,\n        \"step_number\": 2,\n        \"title\": \"Telepítőkép\",\n        \"content\": \"Keresd meg a disztró letöltési oldalát.\",\n        \"warning\": null,\n        \"image_path\": null,\n        \"completed_at\": null\n      }\n    ]\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "PUT /guide-steps/32/completion",
+          "request": {
+            "method": "PUT",
+            "url": "{{baseUrl}}/guide-steps/32/completion",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "description": "Saját fiók · Kipipálás. Ismétléskor megmarad az első időpont. A 32 a lépés id-ja, nem a sorszáma. Az összesítés az adott útmutatóra vonatkozik. A guide_step_user összetett kulcsa védi a pár egyediségét."
+          },
+          "response": [
+            {
+              "name": "200",
+              "originalRequest": {
+                "method": "PUT",
+                "url": "{{baseUrl}}/guide-steps/32/completion",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}"
+                  }
+                ],
+                "description": "Saját fiók · Kipipálás. Ismétléskor megmarad az első időpont. A 32 a lépés id-ja, nem a sorszáma. Az összesítés az adott útmutatóra vonatkozik. A guide_step_user összetett kulcsa védi a pár egyediségét."
+              },
+              "code": 200,
+              "status": "OK",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"data\": {\n    \"guide_step_id\": 32,\n    \"completed_at\": \"2026-12-28T10:05:00+00:00\",\n    \"completed_steps\": 2,\n    \"total_steps\": 2\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "DELETE /guide-steps/32/completion",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/guide-steps/32/completion",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "description": "Saját fiók · Pipa visszavonása. Hiányzó pipa esetén is sikeres. A 32 a lépés id-ja, nem a sorszáma. Az összesítés az adott útmutatóra vonatkozik. A guide_step_user összetett kulcsa védi a pár egyediségét."
+          },
+          "response": [
+            {
+              "name": "200",
+              "originalRequest": {
+                "method": "DELETE",
+                "url": "{{baseUrl}}/guide-steps/32/completion",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}"
+                  }
+                ],
+                "description": "Saját fiók · Pipa visszavonása. Hiányzó pipa esetén is sikeres. A 32 a lépés id-ja, nem a sorszáma. Az összesítés az adott útmutatóra vonatkozik. A guide_step_user összetett kulcsa védi a pár egyediségét."
+              },
+              "code": 200,
+              "status": "OK",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"data\": {\n    \"guide_step_id\": 32,\n    \"completed_at\": null,\n    \"completed_steps\": 1,\n    \"total_steps\": 2\n  }\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "5. Céges nézet · terv",
+      "item": [
+        {
+          "name": "GET /company/summary",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/company/summary",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "description": "company_admin · A gépszám minden céges gépet tartalmaz. Az átlagból kimaradnak a még nem szkennelt gépek. Szkennelés hiányában az átlag null. A példában (77 + 92 + 80) / 3 = 83."
+          },
+          "response": [
+            {
+              "name": "200",
+              "originalRequest": {
+                "method": "GET",
+                "url": "{{baseUrl}}/company/summary",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}"
+                  }
+                ],
+                "description": "company_admin · A gépszám minden céges gépet tartalmaz. Az átlagból kimaradnak a még nem szkennelt gépek. Szkennelés hiányában az átlag null. A példában (77 + 92 + 80) / 3 = 83."
+              },
+              "code": 200,
+              "status": "OK",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"data\": {\n    \"company_id\": 1,\n    \"name\": \"Demo Könyvelőiroda Kft.\",\n    \"device_count\": 3,\n    \"win11_incompatible_count\": 2,\n    \"average_readiness_score\": 83\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "GET /company/devices",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/company/devices",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "description": "company_admin · A céges gépek állapota. Szkennelés nélkül a latest_scan_id és readiness_score null. A lista nem ad hozzáférést mások privát riportjához."
+          },
+          "response": [
+            {
+              "name": "200",
+              "originalRequest": {
+                "method": "GET",
+                "url": "{{baseUrl}}/company/devices",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}"
+                  }
+                ],
+                "description": "company_admin · A céges gépek állapota. Szkennelés nélkül a latest_scan_id és readiness_score null. A lista nem ad hozzáférést mások privát riportjához."
+              },
+              "code": 200,
+              "status": "OK",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"data\": [\n    {\n      \"id\": 1,\n      \"hostname\": \"KONYVELO-PC01\",\n      \"win11_compatible\": false,\n      \"latest_scan_id\": 1,\n      \"readiness_score\": 77\n    },\n    {\n      \"id\": 2,\n      \"hostname\": \"KONYVELO-PC02\",\n      \"win11_compatible\": false,\n      \"latest_scan_id\": 3,\n      \"readiness_score\": 92\n    },\n    {\n      \"id\": 3,\n      \"hostname\": \"KONYVELO-LAPTOP\",\n      \"win11_compatible\": true,\n      \"latest_scan_id\": 4,\n      \"readiness_score\": 80\n    }\n  ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "GET /company/license-costs",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/company/license-costs",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "description": "company_admin · Becsült jelenlegi költség, nem garantált megtakarítás. Előfizetésnél programonként különböző géptulajdonosokat, egyszeri licencnél különböző gépeket számolunk. Az éves és egyszeri összeget nem adjuk össze. Az ingyenes tételek költsége nulla, az ismeretleneket külön számoljuk. Az árak fiktív mintaértékek."
+          },
+          "response": [
+            {
+              "name": "200",
+              "originalRequest": {
+                "method": "GET",
+                "url": "{{baseUrl}}/company/license-costs",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}"
+                  }
+                ],
+                "description": "company_admin · Becsült jelenlegi költség, nem garantált megtakarítás. Előfizetésnél programonként különböző géptulajdonosokat, egyszeri licencnél különböző gépeket számolunk. Az éves és egyszeri összeget nem adjuk össze. Az ingyenes tételek költsége nulla, az ismeretleneket külön számoljuk. Az árak fiktív mintaértékek."
+              },
+              "code": 200,
+              "status": "OK",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"data\": {\n    \"annual_huf\": 72000,\n    \"one_time_huf\": 20000,\n    \"unknown_installations\": 1,\n    \"items\": [\n      {\n        \"software_id\": 4,\n        \"name\": \"Microsoft 365\",\n        \"license_model\": \"subscription\",\n        \"unit_cost_huf\": 36000,\n        \"unit\": \"user\",\n        \"quantity\": 2,\n        \"total_huf\": 72000\n      },\n      {\n        \"software_id\": 6,\n        \"name\": \"Demo CAD\",\n        \"license_model\": \"one_time\",\n        \"unit_cost_huf\": 20000,\n        \"unit\": \"device\",\n        \"quantity\": 1,\n        \"total_huf\": 20000\n      }\n    ]\n  }\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "6. Adminisztráció és programkatalógus · terv",
+      "item": [
+        {
+          "name": "GET /admin/unknown-software",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/admin/unknown-software",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "description": "admin · A katalógusban még nem szereplő nevek összesítve, gép- és fiókadatok nélkül. Felvételhez használd a POST /admin/software végpontot. A régi scan_software sorokat nem írjuk át. A lista kihagyja az azóta illeszkedő neveket."
+          },
+          "response": [
+            {
+              "name": "200",
+              "originalRequest": {
+                "method": "GET",
+                "url": "{{baseUrl}}/admin/unknown-software",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}"
+                  }
+                ],
+                "description": "admin · A katalógusban még nem szereplő nevek összesítve, gép- és fiókadatok nélkül. Felvételhez használd a POST /admin/software végpontot. A régi scan_software sorokat nem írjuk át. A lista kihagyja az azóta illeszkedő neveket."
+              },
+              "code": 200,
+              "status": "OK",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"data\": [\n    {\n      \"detected_name\": \"Demo Editor\",\n      \"occurrences\": 1\n    }\n  ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "GET /admin/categories",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/admin/categories",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "description": "admin · Kategória – teljes lista. A példában egy rekord szerepel."
+          },
+          "response": [
+            {
+              "name": "200",
+              "originalRequest": {
+                "method": "GET",
+                "url": "{{baseUrl}}/admin/categories",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}"
+                  }
+                ],
+                "description": "admin · Kategória – teljes lista. A példában egy rekord szerepel."
+              },
+              "code": 200,
+              "status": "OK",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"data\": [\n    {\n      \"id\": 1,\n      \"name\": \"Irodai programok\"\n    }\n  ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "POST /admin/categories",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/admin/categories",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "admin · Kategória létrehozása.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Irodai programok\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "201",
+              "originalRequest": {
+                "method": "POST",
+                "url": "{{baseUrl}}/admin/categories",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "description": "admin · Kategória létrehozása.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"Irodai programok\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "code": 201,
+              "status": "Created",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"data\": {\n    \"id\": 1,\n    \"name\": \"Irodai programok\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "GET /admin/categories/1",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/admin/categories/1",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "description": "admin · Kategória lekérése a saját id alapján."
+          },
+          "response": [
+            {
+              "name": "200",
+              "originalRequest": {
+                "method": "GET",
+                "url": "{{baseUrl}}/admin/categories/1",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}"
+                  }
+                ],
+                "description": "admin · Kategória lekérése a saját id alapján."
+              },
+              "code": 200,
+              "status": "OK",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"data\": {\n    \"id\": 1,\n    \"name\": \"Irodai programok\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "PATCH /admin/categories/1",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/admin/categories/1",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "admin · Kategória részleges módosítása.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Irodai alkalmazások\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "200",
+              "originalRequest": {
+                "method": "PATCH",
+                "url": "{{baseUrl}}/admin/categories/1",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "description": "admin · Kategória részleges módosítása.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"Irodai alkalmazások\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "code": 200,
+              "status": "OK",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"data\": {\n    \"id\": 1,\n    \"name\": \"Irodai alkalmazások\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "DELETE /admin/categories/1",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/admin/categories/1",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "description": "admin · Kategória törlése. Hivatkozó program esetén 409. Előbb át kell sorolni a programokat."
+          },
+          "response": [
+            {
+              "name": "204",
+              "originalRequest": {
+                "method": "DELETE",
+                "url": "{{baseUrl}}/admin/categories/1",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}"
+                  }
+                ],
+                "description": "admin · Kategória törlése. Hivatkozó program esetén 409. Előbb át kell sorolni a programokat."
+              },
+              "code": 204,
+              "status": "No Content",
+              "header": [],
+              "body": ""
+            }
+          ]
+        },
+        {
+          "name": "GET /admin/software",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/admin/software",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "description": "admin · Windows-program – teljes lista. A példában egy rekord szerepel."
+          },
+          "response": [
+            {
+              "name": "200",
+              "originalRequest": {
+                "method": "GET",
+                "url": "{{baseUrl}}/admin/software",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}"
+                  }
+                ],
+                "description": "admin · Windows-program – teljes lista. A példában egy rekord szerepel."
+              },
+              "code": 200,
+              "status": "OK",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"data\": [\n    {\n      \"id\": 4,\n      \"category_id\": 1,\n      \"name\": \"Microsoft 365\",\n      \"publisher\": \"Microsoft\",\n      \"match_pattern\": \"Microsoft 365%\",\n      \"license_model\": \"subscription\",\n      \"license_cost_huf\": 36000\n    }\n  ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "POST /admin/software",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/admin/software",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "admin · Windows-program létrehozása.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"category_id\": 1,\n  \"name\": \"Microsoft 365\",\n  \"publisher\": \"Microsoft\",\n  \"match_pattern\": \"Microsoft 365%\",\n  \"license_model\": \"subscription\",\n  \"license_cost_huf\": 36000\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "201",
+              "originalRequest": {
+                "method": "POST",
+                "url": "{{baseUrl}}/admin/software",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "description": "admin · Windows-program létrehozása.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"category_id\": 1,\n  \"name\": \"Microsoft 365\",\n  \"publisher\": \"Microsoft\",\n  \"match_pattern\": \"Microsoft 365%\",\n  \"license_model\": \"subscription\",\n  \"license_cost_huf\": 36000\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "code": 201,
+              "status": "Created",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"data\": {\n    \"id\": 4,\n    \"category_id\": 1,\n    \"name\": \"Microsoft 365\",\n    \"publisher\": \"Microsoft\",\n    \"match_pattern\": \"Microsoft 365%\",\n    \"license_model\": \"subscription\",\n    \"license_cost_huf\": 36000\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "GET /admin/software/4",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/admin/software/4",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "description": "admin · Windows-program lekérése a saját id alapján."
+          },
+          "response": [
+            {
+              "name": "200",
+              "originalRequest": {
+                "method": "GET",
+                "url": "{{baseUrl}}/admin/software/4",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}"
+                  }
+                ],
+                "description": "admin · Windows-program lekérése a saját id alapján."
+              },
+              "code": 200,
+              "status": "OK",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"data\": {\n    \"id\": 4,\n    \"category_id\": 1,\n    \"name\": \"Microsoft 365\",\n    \"publisher\": \"Microsoft\",\n    \"match_pattern\": \"Microsoft 365%\",\n    \"license_model\": \"subscription\",\n    \"license_cost_huf\": 36000\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "PATCH /admin/software/4",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/admin/software/4",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "admin · Windows-program részleges módosítása.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"license_cost_huf\": 39000\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "200",
+              "originalRequest": {
+                "method": "PATCH",
+                "url": "{{baseUrl}}/admin/software/4",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "description": "admin · Windows-program részleges módosítása.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"license_cost_huf\": 39000\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "code": 200,
+              "status": "OK",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"data\": {\n    \"id\": 4,\n    \"category_id\": 1,\n    \"name\": \"Microsoft 365\",\n    \"publisher\": \"Microsoft\",\n    \"match_pattern\": \"Microsoft 365%\",\n    \"license_model\": \"subscription\",\n    \"license_cost_huf\": 39000\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "DELETE /admin/software/4",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/admin/software/4",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "description": "admin · Windows-program törlése. A párosítások törlődnek. A scan_software.software_id null lesz, a felismert név és a tárolt pontszám megmarad."
+          },
+          "response": [
+            {
+              "name": "204",
+              "originalRequest": {
+                "method": "DELETE",
+                "url": "{{baseUrl}}/admin/software/4",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}"
+                  }
+                ],
+                "description": "admin · Windows-program törlése. A párosítások törlődnek. A scan_software.software_id null lesz, a felismert név és a tárolt pontszám megmarad."
+              },
+              "code": 204,
+              "status": "No Content",
+              "header": [],
+              "body": ""
+            }
+          ]
+        },
+        {
+          "name": "GET /admin/linux-apps",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/admin/linux-apps",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "description": "admin · Linux-alkalmazás – teljes lista. A példában egy rekord szerepel."
+          },
+          "response": [
+            {
+              "name": "200",
+              "originalRequest": {
+                "method": "GET",
+                "url": "{{baseUrl}}/admin/linux-apps",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}"
+                  }
+                ],
+                "description": "admin · Linux-alkalmazás – teljes lista. A példában egy rekord szerepel."
+              },
+              "code": 200,
+              "status": "OK",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"data\": [\n    {\n      \"id\": 3,\n      \"name\": \"LibreOffice\",\n      \"description\": \"Irodai programcsomag\",\n      \"license\": \"open_source\",\n      \"website_url\": \"https://www.libreoffice.org/\",\n      \"flatpak_id\": \"org.libreoffice.LibreOffice\",\n      \"is_web_app\": false\n    }\n  ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "POST /admin/linux-apps",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/admin/linux-apps",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "admin · Linux-alkalmazás létrehozása.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"LibreOffice\",\n  \"description\": \"Irodai programcsomag\",\n  \"license\": \"open_source\",\n  \"website_url\": \"https://www.libreoffice.org/\",\n  \"flatpak_id\": \"org.libreoffice.LibreOffice\",\n  \"is_web_app\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "201",
+              "originalRequest": {
+                "method": "POST",
+                "url": "{{baseUrl}}/admin/linux-apps",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "description": "admin · Linux-alkalmazás létrehozása.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"LibreOffice\",\n  \"description\": \"Irodai programcsomag\",\n  \"license\": \"open_source\",\n  \"website_url\": \"https://www.libreoffice.org/\",\n  \"flatpak_id\": \"org.libreoffice.LibreOffice\",\n  \"is_web_app\": false\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "code": 201,
+              "status": "Created",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"data\": {\n    \"id\": 3,\n    \"name\": \"LibreOffice\",\n    \"description\": \"Irodai programcsomag\",\n    \"license\": \"open_source\",\n    \"website_url\": \"https://www.libreoffice.org/\",\n    \"flatpak_id\": \"org.libreoffice.LibreOffice\",\n    \"is_web_app\": false\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "GET /admin/linux-apps/3",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/admin/linux-apps/3",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "description": "admin · Linux-alkalmazás lekérése a saját id alapján."
+          },
+          "response": [
+            {
+              "name": "200",
+              "originalRequest": {
+                "method": "GET",
+                "url": "{{baseUrl}}/admin/linux-apps/3",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}"
+                  }
+                ],
+                "description": "admin · Linux-alkalmazás lekérése a saját id alapján."
+              },
+              "code": 200,
+              "status": "OK",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"data\": {\n    \"id\": 3,\n    \"name\": \"LibreOffice\",\n    \"description\": \"Irodai programcsomag\",\n    \"license\": \"open_source\",\n    \"website_url\": \"https://www.libreoffice.org/\",\n    \"flatpak_id\": \"org.libreoffice.LibreOffice\",\n    \"is_web_app\": false\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "PATCH /admin/linux-apps/3",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/admin/linux-apps/3",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "admin · Linux-alkalmazás részleges módosítása.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"description\": \"Dokumentumok és táblázatok szerkesztése.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "200",
+              "originalRequest": {
+                "method": "PATCH",
+                "url": "{{baseUrl}}/admin/linux-apps/3",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "description": "admin · Linux-alkalmazás részleges módosítása.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"description\": \"Dokumentumok és táblázatok szerkesztése.\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "code": 200,
+              "status": "OK",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"data\": {\n    \"id\": 3,\n    \"name\": \"LibreOffice\",\n    \"description\": \"Dokumentumok és táblázatok szerkesztése.\",\n    \"license\": \"open_source\",\n    \"website_url\": \"https://www.libreoffice.org/\",\n    \"flatpak_id\": \"org.libreoffice.LibreOffice\",\n    \"is_web_app\": false\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "DELETE /admin/linux-apps/3",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/admin/linux-apps/3",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "description": "admin · Linux-alkalmazás törlése. A hozzá tartozó párosítások is törlődnek."
+          },
+          "response": [
+            {
+              "name": "204",
+              "originalRequest": {
+                "method": "DELETE",
+                "url": "{{baseUrl}}/admin/linux-apps/3",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}"
+                  }
+                ],
+                "description": "admin · Linux-alkalmazás törlése. A hozzá tartozó párosítások is törlődnek."
+              },
+              "code": 204,
+              "status": "No Content",
+              "header": [],
+              "body": ""
+            }
+          ]
+        },
+        {
+          "name": "GET /admin/software-alternatives",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/admin/software-alternatives",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "description": "admin · Párosítás – teljes lista. A példában egy rekord szerepel."
+          },
+          "response": [
+            {
+              "name": "200",
+              "originalRequest": {
+                "method": "GET",
+                "url": "{{baseUrl}}/admin/software-alternatives",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}"
+                  }
+                ],
+                "description": "admin · Párosítás – teljes lista. A példában egy rekord szerepel."
+              },
+              "code": 200,
+              "status": "OK",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"data\": [\n    {\n      \"id\": 9,\n      \"software_id\": 4,\n      \"linux_app_id\": 3,\n      \"solution_type\": \"alternative\",\n      \"compatibility_rating\": 4,\n      \"notes\": \"A makrókat külön ellenőrizni kell.\"\n    }\n  ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "POST /admin/software-alternatives",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/admin/software-alternatives",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "admin · Párosítás létrehozása.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"software_id\": 4,\n  \"linux_app_id\": 3,\n  \"solution_type\": \"alternative\",\n  \"compatibility_rating\": 4,\n  \"notes\": \"A makrókat külön ellenőrizni kell.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "201",
+              "originalRequest": {
+                "method": "POST",
+                "url": "{{baseUrl}}/admin/software-alternatives",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "description": "admin · Párosítás létrehozása.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"software_id\": 4,\n  \"linux_app_id\": 3,\n  \"solution_type\": \"alternative\",\n  \"compatibility_rating\": 4,\n  \"notes\": \"A makrókat külön ellenőrizni kell.\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "code": 201,
+              "status": "Created",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"data\": {\n    \"id\": 9,\n    \"software_id\": 4,\n    \"linux_app_id\": 3,\n    \"solution_type\": \"alternative\",\n    \"compatibility_rating\": 4,\n    \"notes\": \"A makrókat külön ellenőrizni kell.\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "GET /admin/software-alternatives/9",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/admin/software-alternatives/9",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "description": "admin · Párosítás lekérése a saját id alapján."
+          },
+          "response": [
+            {
+              "name": "200",
+              "originalRequest": {
+                "method": "GET",
+                "url": "{{baseUrl}}/admin/software-alternatives/9",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}"
+                  }
+                ],
+                "description": "admin · Párosítás lekérése a saját id alapján."
+              },
+              "code": 200,
+              "status": "OK",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"data\": {\n    \"id\": 9,\n    \"software_id\": 4,\n    \"linux_app_id\": 3,\n    \"solution_type\": \"alternative\",\n    \"compatibility_rating\": 4,\n    \"notes\": \"A makrókat külön ellenőrizni kell.\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "PATCH /admin/software-alternatives/9",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/admin/software-alternatives/9",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "admin · Párosítás részleges módosítása.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"compatibility_rating\": 3\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "200",
+              "originalRequest": {
+                "method": "PATCH",
+                "url": "{{baseUrl}}/admin/software-alternatives/9",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "description": "admin · Párosítás részleges módosítása.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"compatibility_rating\": 3\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "code": 200,
+              "status": "OK",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"data\": {\n    \"id\": 9,\n    \"software_id\": 4,\n    \"linux_app_id\": 3,\n    \"solution_type\": \"alternative\",\n    \"compatibility_rating\": 3,\n    \"notes\": \"A makrókat külön ellenőrizni kell.\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "DELETE /admin/software-alternatives/9",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/admin/software-alternatives/9",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "description": "admin · Párosítás törlése. Csak a kiválasztott kapcsolat törlődik. A két program megmarad."
+          },
+          "response": [
+            {
+              "name": "204",
+              "originalRequest": {
+                "method": "DELETE",
+                "url": "{{baseUrl}}/admin/software-alternatives/9",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}"
+                  }
+                ],
+                "description": "admin · Párosítás törlése. Csak a kiválasztott kapcsolat törlődik. A két program megmarad."
+              },
+              "code": 204,
+              "status": "No Content",
+              "header": [],
+              "body": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

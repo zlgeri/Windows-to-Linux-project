@@ -19,4 +19,6 @@ Invalid credentials return 401. Validation errors return 422.
 
 Run `php artisan test` from the configured backend directory.
 
-AI tools assisted with implementation, documentation and test design.
+## Acknowledgements
+
+We asked AI tools for help writing code, designing tests, and preparing documentation.
